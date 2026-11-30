@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rojo Roblox Download | File Sync & Project Management Tool</title>
+
+<meta name="description" content="Download Rojo for Roblox. Open-source tool that syncs files from your disk to Roblox Studio, enabling external editors, Git version control, and professional workflows. Windows, macOS, Linux.">
+
+<meta name="keywords" content="Rojo, Rojo Roblox, Rojo Download, Roblox Rojo, Rojo Studio Plugin, Rojo CLI, Roblox Project Sync, Rojo GitHub">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="Rojo Roblox">
+<meta name="theme-color" content="#0a0a14">
+<meta name="google-site-verification" content="vvsUB1d8eTWeiZpattI-kX8cWSgs_U5B8dqjaX50AxM" />
+
+<link rel="canonical" href="https://rojo-roblox.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rojo Roblox Download">
+<meta property="og:description" content="Open-source file sync and project management tool for Roblox Studio. Use external editors, Git, and professional workflows.">
+<meta property="og:url" content="https://rojo-roblox.github.io/">
+<meta property="og:image" content="https://rojo-roblox.github.io/preview.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rojo Roblox Download">
+<meta name="twitter:description" content="Sync files from disk to Roblox Studio. External editors, Git, and CI-ready workflows.">
+<meta name="twitter:image" content="https://rojo-roblox.github.io/preview.jpg">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Rojo",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"Windows, macOS, Linux",
+  "description":"Rojo is an open-source tool that syncs files from your filesystem into Roblox Studio, enabling external editors, version control, and professional development workflows.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "url":"https://rojo-roblox.github.io/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#0a0a14;
+  color:#ffffff;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#22c55e35,transparent 70%);
+  top:-250px;
+  left:-250px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#3b82f635,transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  z-index:-1;
+}.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(10,10,20,.8);
+  border-bottom:1px solid rgba(34,197,94,.15);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}.logo{
+  font-size:1.8rem;
+  font-weight:900;
+  background:linear-gradient(to right,#4ade80,#60a5fa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}.nav-links a{
+  text-decoration:none;
+  color:#bbf7d0;
+  font-weight:500;
+  transition:.3s;
+}.nav-links a:hover{
+  color:#ffffff;
+}.download-btn{
+  background:linear-gradient(135deg,#16a34a,#2563eb);
+  padding:14px 24px;
+  border-radius:14px;
+  color:#fff !important;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(22,163,74,.35);
+}.hero{
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:100px 0;
+}.hero h1{
+  font-size:4.8rem;
+  line-height:1.05;
+  margin-bottom:25px;
+  font-weight:900;
+}.gradient{
+  background:linear-gradient(to right,#4ade80,#60a5fa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}.hero p{
+  max-width:950px;
+  margin:auto;
+  color:#cbd5e1;
+  font-size:1.15rem;
+}.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}.btn{
+  padding:18px 32px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+}.primary{
+  background:linear-gradient(135deg,#16a34a,#2563eb);
+  color:#fff;
+  box-shadow:0 20px 40px rgba(22,163,74,.35);
+}.secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}.btn:hover{
+  transform:translateY(-4px);
+}.stats{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(34,197,94,.15);
+  border-radius:24px;
+  padding:35px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:#22c55e;
+}.stat-card h3{
+  font-size:2rem;
+  margin-bottom:10px;
+  background:linear-gradient(to right,#4ade80,#60a5fa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}.stat-card p{
+  color:#94a3b8;
+  font-size:0.9rem;
+}
+
+section{
+  padding:100px 0;
+}.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:20px;
+  font-weight:900;
+}.section-sub{
+  text-align:center;
+  color:#cbd5e1;
+  max-width:900px;
+  margin:auto auto 60px;
+}.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(34,197,94,.15);
+  border-radius:24px;
+  padding:35px;
+  transition:.3s;
+}.feature:hover{
+  transform:translateY(-5px);
+  border-color:#60a5fa;
+}.feature h3{
+  margin-bottom:18px;
+  font-size:1.35rem;
+  color:#86efac;
+}.feature p{
+  color:#cbd5e1;
+}.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}.step{
+  position:relative;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(34,197,94,.15);
+  border-radius:24px;
+  padding:35px;
+}.step span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:3rem;
+  font-weight:900;
+  color:rgba(34,197,94,.15);
+}.step h3{
+  margin-bottom:12px;
+  font-size:1.1rem;
+  color:#86efac;
+}.step p{
+  color:#cbd5e1;
+  font-size:0.95rem;
+}.faq{
+  max-width:900px;
+  margin:auto;
+}.faq-item{
+  margin-bottom:18px;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(34,197,94,.15);
+}.faq-question{
+  padding:24px;
+  cursor:pointer;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#86efac;
+}.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  padding:0 24px;
+  color:#cbd5e1;
+}.faq-item.active.faq-answer{
+  max-height:300px;
+  padding:0 24px 24px;
+}
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(34,197,94,.15);
+  text-align:center;
+  color:#64748b;
+}.sticky-download{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+}.sticky-download a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  padding:18px 28px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#16a34a,#2563eb);
+  display:inline-block;
+  box-shadow:0 15px 40px rgba(22,163,74,.35);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:768px){.hero h1{
+    font-size:3rem;
+  }.nav-links{
+    display:none;
+  }.section-title{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">
+Rojo
+</div>
+
+<div class="nav-links">
+
+<a href="#features">Features</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://a777.lt/ughoxj" class="download-btn">
+Download
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+Download <span class="gradient">Rojo</span><br>
+For Roblox Studio
+</h1>
+
+<p>
+Rojo is a free and open-source tool that transforms how you work with Roblox projects. It runs a local server that communicates with a Roblox Studio plugin to sync files from your filesystem directly into the Studio data model. This means you can write code in your preferred external editor, use Git for version control, run linters and formatters, and collaborate with your team using professional software engineering workflows. Rojo is maintained by the community at rojo-rbx and is the standard tool for file-system-first Roblox development.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://a777.lt/ughoxj" class="btn primary">
+Download Rojo
+</a>
+
+<a href="#features" class="btn secondary">
+Explore Features
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>Open Source</h3>
+<p>MIT Licensed</p>
+</div>
+
+<div class="stat-card">
+<h3>Cross-Platform</h3>
+<p>Windows, macOS, Linux</p>
+</div>
+
+<div class="stat-card">
+<h3>Git Ready</h3>
+<p>Version Control Native</p>
+</div>
+
+<div class="stat-card">
+<h3>External Editors</h3>
+<p>VS Code & More</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="container">
+
+<h2 class="section-title">
+Rojo Features
+</h2>
+
+<p class="section-sub">
+Rojo bridges the gap between your filesystem and Roblox Studio. It enables professional development workflows that were previously impossible in the Roblox ecosystem.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Live File Sync</h3>
+
+<p>
+Rojo runs a local server that syncs files from your disk into Roblox Studio in real time. Edit a script in VS Code, save the file, and watch the changes appear instantly in Studio. The sync is bidirectional-aware, though the primary workflow is filesystem to Studio.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>External Editor Support</h3>
+
+<p>
+Write Luau code in Visual Studio Code, Sublime Text, Neovim, or any editor you prefer. Rojo opens the door to rich plugin ecosystems, multi-cursor editing, go-to-symbol navigation, and advanced refactoring tools that Studio's built-in editor lacks.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Git Version Control</h3>
+
+<p>
+By representing your game as individual files on disk, Rojo makes it possible to use Git and GitHub for version control. Track changes, create branches, review pull requests, and collaborate with your team using the same workflows that professional software engineers use.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Project File Configuration</h3>
+
+<p>
+Rojo uses a <code>.project.json</code> file to describe how filesystem paths map to Roblox instances. Define services, folders, scripts, and properties declaratively. The project file becomes the source of truth for how your game is assembled.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Build & Deploy</h3>
+
+<p>
+Use <code>rojo build</code> to generate <code>.rbxl</code> or <code>.rbxlx</code> place files from your project. This enables CI/CD pipelines where every commit can produce a deployable build, and every build can be traced back to a specific commit.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Toolchain Integration</h3>
+
+<p>
+Rojo works seamlessly with tools like Rokit (toolchain manager), Selene (linter), StyLua (formatter), Wally (package manager), and Lune. Pin versions across your team and maintain a consistent development environment.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+What Is Rojo?
+</h2>
+
+<p class="section-sub">
+Rojo is not a game mod, a cheat, or a plugin for exploiting. It is a development tool that brings professional software engineering practices to Roblox game development. It is maintained by the rojo-rbx community organization and is not affiliated with Roblox Corporation.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Filesystem-First Workflow</h3>
+
+<p>
+Rojo takes a "file system-first" approach to Roblox projects. Instead of treating Studio as the primary editing environment, Rojo treats your filesystem as the source of truth. Code, configuration, and even some assets live in files that you can edit with any tool.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Two Components</h3>
+
+<p>
+Rojo consists of two pieces: a CLI server that runs on your machine and reads your project files, and a Studio plugin that connects to the server and applies changes to the open place. Both must be installed and compatible versions must match.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Current Version: 7.7.1</h3>
+
+<p>
+The latest release of Rojo is version 7.7.1, published on October 1, 2026. It includes fixes for Windows path handling and improvements to plugin behavior. Version 7.7.0 introduced the <code>rojo syncback</code> command for extracting instances from place files into project structures.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="install">
+
+<div class="container">
+
+<h2 class="section-title">
+How To Install Rojo
+</h2>
+
+<p class="section-sub">
+Rojo has two parts: the CLI server and the Studio plugin. The recommended installation method uses Rokit, the toolchain manager for Roblox projects.
+</p>
+
+<div class="steps">
+
+<div class="step">
+
+<span>1</span>
+
+<h3>Install Rokit (Recommended)</h3>
+
+<p>
+Rokit manages your Rojo version consistently across machines. Create a <code>rokit.toml</code> file with <code>rojo = "rojo-rbx/rojo@7.7.1"</code> and run <code>rokit install</code>. Alternatively, download pre-built binaries directly from GitHub Releases.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>2</span>
+
+<h3>Install The Studio Plugin</h3>
+
+<p>
+Run <code>rojo plugin install</code> from the CLI to install the plugin automatically. You can also install it from the Roblox Creator Store or download the <code>.rbxm</code> file from GitHub Releases and place it in your Studio plugins folder.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>3</span>
+
+<h3>Create Or Open A Project</h3>
+
+<p>
+Run <code>rojo init my-project</code> to generate a new project structure, or port an existing game. The project file (<code>default.project.json</code>) defines how your filesystem maps to Roblox instances.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>4</span>
+
+<h3>Serve & Connect</h3>
+
+<p>
+Run <code>rojo serve</code> in your project directory. Open your place in Studio, open the Rojo plugin, and click Connect. Your files will begin syncing. Edit files on disk and watch changes appear in Studio.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Why Developers Use Rojo
+</h2>
+
+<p class="section-sub">
+Rojo has become the standard tool for serious Roblox development because it solves fundamental workflow problems that Studio alone cannot address.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Professional Workflows</h3>
+
+<p>
+Decades of software engineering best practices exist around filesystem-based development. Rojo lets Roblox developers tap into that ecosystem: code review, CI/CD, automated testing, static analysis, and consistent formatting.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Team Collaboration</h3>
+
+<p>
+With Rojo, every developer works in their own environment and submits changes through pull requests. The repo, not Studio, defines how the game is assembled. This makes collaboration predictable and reduces merge conflicts.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Studio Integration Without Lock-In</h3>
+
+<p>
+Rojo doesn't replace Studio—it augments it. You still use Studio for testing, visual editing, and publishing. Rojo handles the code and configuration layer, leaving Studio for what it does best.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Common Rojo Considerations
+</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Version Mismatch</h3>
+
+<p>
+The CLI and plugin must be compatible versions. If sync fails or behaves differently across machines, team members are likely using different Rojo or plugin versions. Pin versions in <code>rokit.toml</code> and run <code>rokit install</code>.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Live Sync Limitations</h3>
+
+<p>
+Some properties cannot be set through the Studio plugin API, including <code>MeshPart.MeshId</code>, terrain, and CSG parts. For these, use <code>rojo build</code> to generate a place file and open it in Studio instead of relying on live sync.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Not Officially Maintained by Roblox</h3>
+
+<p>
+Rojo is a community tool. Roblox's documentation states that Rojo is not maintained by Roblox and can change or stop working at any time. The official documentation recommends it as a community solution, not a first-party product.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Is Rojo Safe?
+</h2>
+
+<p class="section-sub">
+Rojo is open-source, widely used, and does not interact with Roblox in ways that could trigger account enforcement. It is a development tool, not a game modification.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Open Source</h3>
+
+<p>
+The source code is publicly available on GitHub at rojo-rbx/rojo. Anyone can inspect the code, build from source, or contribute. The project has a visible release history and active maintenance.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>No Game Client Interaction</h3>
+
+<p>
+Rojo only affects your development environment, not the Roblox player client. It does not inject into games, modify memory, or interact with anti-cheat systems. Using Rojo cannot result in account penalties for playing games.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Official Sources</h3>
+
+<p>
+Download Rojo only from the official GitHub repository (rojo-rbx/rojo) or through Rokit. The official documentation is at rojo.space. Avoid third-party reuploads or unofficial mirrors.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">
+Frequently Asked Questions
+</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<div class="faq-question">
+Is Rojo free?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. Rojo is completely free and open-source under the MIT license. There are no premium tiers or paid features.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Does Rojo work on Mac and Linux?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. Rojo has pre-built binaries for Windows, macOS, and Linux. The Studio plugin runs within Roblox Studio, which is Windows and macOS only, but the CLI server can run on Linux for CI and build pipelines.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Can Rojo get me banned?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+No. Rojo is a development tool that syncs files into Studio. It does not interact with the Roblox player client or game servers in any way that would trigger anti-cheat enforcement.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Where can I download Rojo?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+The official sources are the GitHub repository at github.com/rojo-rbx/rojo and the documentation at rojo.space. The recommended installation method is through Rokit or by downloading pre-built binaries from GitHub Releases.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Disclaimer
+</h2>
+
+<div class="feature" style="max-width:1000px;margin:auto;">
+
+<p>
+Rojo is an independent open-source project maintained by the rojo-rbx community. This website is an informational resource and is not the official Rojo project page. For source code and release history, visit the rojo-rbx/rojo repository on GitHub.
+</p>
+
+<br>
+
+<p>
+Roblox is a registered trademark of Roblox Corporation. Rojo is not affiliated with, endorsed by, or associated with Roblox Corporation. Roblox's own documentation notes that Rojo is a community tool not maintained by Roblox.
+</p>
+
+<br>
+
+<p>
+The information provided on this website is for informational purposes only. Features, compatibility, and development status may change over time. Always verify current documentation at rojo.space.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+© 2026 Rojo Guide. Independent resource. Not affiliated with rojo-rbx or Roblox Corporation.
+</p>
+
+</div>
+
+</footer>
+
+<div class="sticky-download">
+
+<a href="https://a777.lt/ughoxj">
+Download Rojo
+</a>
+
+</div>
+
+<script>
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
